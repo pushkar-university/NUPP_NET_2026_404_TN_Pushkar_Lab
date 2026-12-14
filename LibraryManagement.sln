@@ -4,6 +4,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryManagement.Common", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryManagement.Console", "LibraryManagement.Console\LibraryManagement.Console.csproj", "{1D23D5FC-0C28-5A1F-A51C-77ED0C81D5DA}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryManagement.Tests", "LibraryManagement.Tests\LibraryManagement.Tests.csproj", "{B64118A7-833A-5EA4-99EB-EA96E90AFCEC}"
+EndProject
 Global
  GlobalSection(SolutionConfigurationPlatforms) = preSolution
   Debug|Any CPU = Debug|Any CPU
@@ -18,5 +20,9 @@ Global
   {1D23D5FC-0C28-5A1F-A51C-77ED0C81D5DA}.Debug|Any CPU.Build.0 = Debug|Any CPU
   {1D23D5FC-0C28-5A1F-A51C-77ED0C81D5DA}.Release|Any CPU.ActiveCfg = Release|Any CPU
   {1D23D5FC-0C28-5A1F-A51C-77ED0C81D5DA}.Release|Any CPU.Build.0 = Release|Any CPU
+  {B64118A7-833A-5EA4-99EB-EA96E90AFCEC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+  {B64118A7-833A-5EA4-99EB-EA96E90AFCEC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+  {B64118A7-833A-5EA4-99EB-EA96E90AFCEC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+  {B64118A7-833A-5EA4-99EB-EA96E90AFCEC}.Release|Any CPU.Build.0 = Release|Any CPU
  EndGlobalSection
 EndGlobal
