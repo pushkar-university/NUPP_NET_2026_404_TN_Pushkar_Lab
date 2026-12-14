@@ -1,0 +1,22 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryManagement.Common", "LibraryManagement.Common\LibraryManagement.Common.csproj", "{1935F47E-C2A7-5997-A3EB-9363760F9C99}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LibraryManagement.Console", "LibraryManagement.Console\LibraryManagement.Console.csproj", "{1D23D5FC-0C28-5A1F-A51C-77ED0C81D5DA}"
+EndProject
+Global
+ GlobalSection(SolutionConfigurationPlatforms) = preSolution
+  Debug|Any CPU = Debug|Any CPU
+  Release|Any CPU = Release|Any CPU
+ EndGlobalSection
+ GlobalSection(ProjectConfigurationPlatforms) = postSolution
+  {1935F47E-C2A7-5997-A3EB-9363760F9C99}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+  {1935F47E-C2A7-5997-A3EB-9363760F9C99}.Debug|Any CPU.Build.0 = Debug|Any CPU
+  {1935F47E-C2A7-5997-A3EB-9363760F9C99}.Release|Any CPU.ActiveCfg = Release|Any CPU
+  {1935F47E-C2A7-5997-A3EB-9363760F9C99}.Release|Any CPU.Build.0 = Release|Any CPU
+  {1D23D5FC-0C28-5A1F-A51C-77ED0C81D5DA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+  {1D23D5FC-0C28-5A1F-A51C-77ED0C81D5DA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+  {1D23D5FC-0C28-5A1F-A51C-77ED0C81D5DA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+  {1D23D5FC-0C28-5A1F-A51C-77ED0C81D5DA}.Release|Any CPU.Build.0 = Release|Any CPU
+ EndGlobalSection
+EndGlobal
