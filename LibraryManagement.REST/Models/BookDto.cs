@@ -1,0 +1,1 @@
+namespace LibraryManagement.REST.Models; public class BookInput { public string Title {get;set;} public string Author {get;set;} public int Year {get;set;} public decimal Price {get;set;} public int Pages {get;set;} public string Isbn {get;set;} public Guid CategoryId {get;set;} } public class BookDto : BookInput { public Guid Id {get;set;} }
