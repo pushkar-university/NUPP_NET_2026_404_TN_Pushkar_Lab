@@ -1,19 +1,22 @@
-# Лабораторна робота №3 - LibraryManagement
+# Лабораторна робота №4 - LibraryManagement
 
-Розширення інформаційної системи управління бібліотекою з використанням Entity Framework Core та реляційної бази даних SQLite.
+Розширення інформаційної системи управління бібліотекою з використанням ASP.NET Core Web API.
 
 ## Реалізована функціональність
 
-- Моделі реляційної бази даних.
-- Конфігурація DbContext за допомогою Fluent API.
-- Наслідування за підходом Table-per-Type.
-- Зв'язки між сутностями бази даних.
-- Шаблон проєктування Repository.
-- Асинхронний CRUD-сервіс із доступом до бази даних.
+- REST API для двох сутностей.
+- Асинхронні CRUD-операції.
+- Окремі моделі для REST API.
+- Трирівнева архітектура застосунку.
+- Впровадження залежностей (Dependency Injection).
+- Пагінація результатів.
+- Інтеграція з Entity Framework Core та SQLite.
+- Документація API за допомогою Swagger.
 
 ## Вимоги
 
 - .NET 8 SDK
+- ASP.NET Core
 - Entity Framework Core 8
 - SQLite
 
@@ -23,18 +26,7 @@
 dotnet restore
 dotnet build
 dotnet test
+dotnet run --project LibraryManagement.REST
 ```
 
-## Створення бази даних
-
-```sh
-dotnet tool install --global dotnet-ef --version 8.0.11
-dotnet ef migrations add InitialCreate --project LibraryManagement.Infrastructure --startup-project LibraryManagement.Console
-dotnet ef database update --project LibraryManagement.Infrastructure --startup-project LibraryManagement.Console
-```
-
-## Запуск консольного застосунку
-
-```sh
-dotnet run --project LibraryManagement.Console
-```
+Для перевірки REST API використовується Swagger.

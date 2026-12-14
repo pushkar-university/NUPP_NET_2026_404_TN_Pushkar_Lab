@@ -1,0 +1,1 @@
+namespace LibraryManagement.REST.Models; public class CategoryInput { public string Name {get;set;} public string Description {get;set;} } public class CategoryDto : CategoryInput { public Guid Id {get;set;} }
