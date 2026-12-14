@@ -1,7 +1,7 @@
 using System.Collections; using System.Collections.Concurrent; using System.Text.Json;
 namespace LibraryManagement.Common;
-public interface ICrudServiceAsync<T> : IEnumerable<T> { Task<bool> CreateAsync(T element); Task<T> ReadAsync(Guid id); Task<IEnumerable<T>> ReadAllAsync(); Task<IEnumerable<T>> ReadAllAsync(int page,int amount); Task<bool> UpdateAsync(T element); Task<bool> RemoveAsync(T element); Task<bool> SaveAsync(); }
-public class AsyncCrudService<T>(string filePath) : ICrudServiceAsync<T> where T:IEntity {
+public interface ICrudServiceAsync<T> { Task<bool> CreateAsync(T element); Task<T> ReadAsync(Guid id); Task<IEnumerable<T>> ReadAllAsync(); Task<IEnumerable<T>> ReadAllAsync(int page,int amount); Task<bool> UpdateAsync(T element); Task<bool> RemoveAsync(T element); Task<bool> SaveAsync(); }
+public class AsyncCrudService<T>(string filePath) : ICrudServiceAsync<T>, IEnumerable<T> where T:IEntity {
  private readonly ConcurrentDictionary<Guid,T> items=new(); private readonly SemaphoreSlim gate=new(1);
  public Task<bool> CreateAsync(T e)=>Task.FromResult(items.TryAdd(e.Id,e));
  public Task<T> ReadAsync(Guid id)=>Task.FromResult(items.TryGetValue(id,out var e)?e:default);

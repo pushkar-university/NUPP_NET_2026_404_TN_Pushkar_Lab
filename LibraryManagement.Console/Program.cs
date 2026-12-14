@@ -1,6 +1,5 @@
-using LibraryManagement.Common;
-var service=new AsyncCrudService<Book>("books.json"); int count=0; object sync=new(); using var signal=new AutoResetEvent(false); using var semaphore=new Semaphore(4,4);
-Parallel.For(0,1000,i=>{semaphore.WaitOne();try{service.CreateAsync(Book.CreateNew()).GetAwaiter().GetResult();lock(sync){count++;}}finally{semaphore.Release();}});
-signal.Set();signal.WaitOne(); var books=(await service.ReadAllAsync()).ToArray(); Console.WriteLine($"Created: {count}");
-foreach(var (name,values) in new[]{("Pages",books.Select(b=>(decimal)b.Pages)),("Price",books.Select(b=>b.Price)),("Year",books.Select(b=>(decimal)b.Year))}) Console.WriteLine($"{name}: min={values.Min()}, max={values.Max()}, avg={values.Average():F2}");
-Console.WriteLine($"Page 1: {(await service.ReadAllAsync(1,10)).Count()}"); await service.SaveAsync();
+using LibraryManagement.Infrastructure; using LibraryManagement.Infrastructure.Models; using Microsoft.EntityFrameworkCore;
+await using var db=new Factory().CreateDbContext(args); await db.Database.MigrateAsync();
+var categories=new DbCrud<CategoryModel>(new Repository<CategoryModel>(db),db);var books=new DbCrud<BookModel>(new Repository<BookModel>(db),db);
+var c=new CategoryModel{Id=Guid.NewGuid(),Name="Science",Description="Science books"};await categories.CreateAsync(c);await categories.SaveAsync();
+var b=new BookModel{Id=Guid.NewGuid(),Title="Physics",Author="A. Smith",Year=2024,Price=250,Pages=320,Isbn="123456",CategoryId=c.Id};await books.CreateAsync(b);await books.SaveAsync();foreach(var item in await books.ReadAllAsync())Console.WriteLine($"{item.Id}: {item.Title}, {item.Pages} pages");
