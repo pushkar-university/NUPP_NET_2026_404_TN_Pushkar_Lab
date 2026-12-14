@@ -1,20 +1,21 @@
-# Лабораторна робота №2 - LibraryManagement
+# Лабораторна робота №3 - LibraryManagement
 
-Розширення інформаційної системи управління бібліотекою з використанням асинхронного програмування, багатопотоковості та LINQ.
+Розширення інформаційної системи управління бібліотекою з використанням Entity Framework Core та реляційної бази даних SQLite.
 
 ## Реалізована функціональність
 
-- Асинхронний універсальний CRUD-сервіс.
-- Багатопотоково-безпечне зберігання даних.
-- Паралельна генерація 1000 об'єктів.
-- Пагінація та обробка даних за допомогою LINQ.
-- Використання примітивів синхронізації.
-- Асинхронне збереження даних у JSON-файл.
-- Модульні тести.
+- Моделі реляційної бази даних.
+- Конфігурація DbContext за допомогою Fluent API.
+- Наслідування за підходом Table-per-Type.
+- Зв'язки між сутностями бази даних.
+- Шаблон проєктування Repository.
+- Асинхронний CRUD-сервіс із доступом до бази даних.
 
 ## Вимоги
 
-.NET 8 SDK
+- .NET 8 SDK
+- Entity Framework Core 8
+- SQLite
 
 ## Запуск проєкту
 
@@ -22,5 +23,18 @@
 dotnet restore
 dotnet build
 dotnet test
+```
+
+## Створення бази даних
+
+```sh
+dotnet tool install --global dotnet-ef --version 8.0.11
+dotnet ef migrations add InitialCreate --project LibraryManagement.Infrastructure --startup-project LibraryManagement.Console
+dotnet ef database update --project LibraryManagement.Infrastructure --startup-project LibraryManagement.Console
+```
+
+## Запуск консольного застосунку
+
+```sh
 dotnet run --project LibraryManagement.Console
 ```
